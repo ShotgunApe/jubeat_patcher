@@ -19,7 +19,7 @@
 #include "util/log.h"
 #include "util/mem.h"
 #include "util/patch.h"
-#include "util/robin_hood.h"
+#include "util/unordered_dense.h"
 #include "util/x86.h"
 
 #include "../common/festo.h"
@@ -32,8 +32,8 @@ int(__cdecl *name_sorter)(const music_info_for_grouping_t *a, const music_info_f
 
 static bool init_done;
 
-static robin_hood::unordered_map<uint32_t, uint32_t> extend_category_hierarchy;
-static robin_hood::unordered_map<uint32_t, music_sort_function> music_sorters;
+static ankerl::unordered_dense::map<uint32_t, uint32_t> extend_category_hierarchy;
+static ankerl::unordered_dense::map<uint32_t, music_sort_function> music_sorters;
 
 typedef struct {
     uint32_t category_id;

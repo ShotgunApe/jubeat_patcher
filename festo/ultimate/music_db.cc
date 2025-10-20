@@ -19,7 +19,7 @@
 
 #include "util/lib.h"
 #include "util/log.h"
-#include "util/robin_hood.h"
+#include "util/unordered_dense.h"
 #include "util/str.h"
 
 #include "music_db.h"
@@ -914,7 +914,7 @@ static bool __cdecl music_db_get_sound_filename(void *a1, void *a2, int music_id
 
 static int music_count;
 static music_db_entry_t music_db[MAX_SONGS];
-static robin_hood::unordered_map<int, music_db_entry_t *> music_db_map;
+static ankerl::unordered_dense::map<int, music_db_entry_t *> music_db_map;
 
 static void debug_music_entry(music_db_entry_t *song)
 {
@@ -1795,7 +1795,7 @@ int __cdecl music_db_set_permitted_music_flag(uint8_t flags[FLAG_LEN]) {
 // they call GFHashMapKeyToValue before checking size limits
 static int music_record_count;
 static uint8_t music_records[MAX_SONGS][2112]; // dll says 2112 bytes each
-static robin_hood::unordered_map<int, void *> music_record_map;
+static ankerl::unordered_dense::map<int, void *> music_record_map;
 
 static void *__cdecl GFHashMapCreate(void *mem, int mem_sz, int max_elems)
 {
